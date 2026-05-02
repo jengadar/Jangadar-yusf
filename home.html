@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="SkyGate Airport — Search and book flights to 1,200+ destinations worldwide."/>
+  <title>SkyGate Airport — Book Flights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css"/>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon-wrap">
+        <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="url(#lg1)"/><path d="M8 20L16 14L18 8L20 14L32 20L20 26L18 32L16 26L8 20Z" fill="white"/><defs><linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+      </div>
+      <div>
+        <span class="logo-name">SkyGate</span>
+        <span class="logo-sub">International Airport</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#search" class="nav-a active">✈ Flights</a></li>
+      <li><a href="#deals" class="nav-a">🏷️ Deals</a></li>
+      <li><a href="#destinations" class="nav-a">🌍 Destinations</a></li>
+      <li><a href="#services" class="nav-a">💼 Services</a></li>
+      <li><a href="#about" class="nav-a">ℹ️ About</a></li>
+    </ul>
+    <div class="nav-right">
+      <select class="currency-select" id="currencySelect">
+        <option value="USD">🇺🇸 USD</option>
+        <option value="IQD">🇮🇶 IQD</option>
+        <option value="EUR">🇪🇺 EUR</option>
+        <option value="GBP">🇬🇧 GBP</option>
+        <option value="AED">🇦🇪 AED</option>
+      </select>
+      <a href="index.html" class="btn-login">Sign In</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-stars" id="heroStars"></div>
+    <div class="hero-grad"></div>
+    <div class="floating-plane p1">✈</div>
+    <div class="floating-plane p2">✈</div>
+    <div class="floating-plane p3">✈</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="pulse-dot"></span> 1,200+ Destinations Worldwide</div>
+    <h1 class="hero-title">Fly Anywhere,<br/><span class="gradient-text">Anytime</span></h1>
+    <p class="hero-sub">Search, compare and book flights at the best prices. Your perfect journey starts here.</p>
+
+    <!-- SEARCH WIDGET -->
+    <div class="search-card" id="search">
+      <div class="trip-tabs">
+        <button class="trip-tab active" id="tabOne" onclick="setTrip('one')">One Way</button>
+        <button class="trip-tab" id="tabRound" onclick="setTrip('round')">Round Trip</button>
+        <button class="trip-tab" id="tabMulti" onclick="setTrip('multi')">Multi-City</button>
+      </div>
+      <div class="search-grid">
+        <div class="search-field">
+          <label class="sf-label">From</label>
+          <div class="sf-inner">
+            <span class="sf-icon">🛫</span>
+            <input type="text" id="fromCity" class="sf-input" placeholder="City or Airport" value="Baghdad (BGW)" list="citiesList"/>
+          </div>
+        </div>
+        <button class="swap-btn" onclick="swapCities()" title="Swap cities">⇄</button>
+        <div class="search-field">
+          <label class="sf-label">To</label>
+          <div class="sf-inner">
+            <span class="sf-icon">🛬</span>
+            <input type="text" id="toCity" class="sf-input" placeholder="City or Airport" list="citiesList"/>
+          </div>
+        </div>
+        <div class="search-field">
+          <label class="sf-label">Departure</label>
+          <div class="sf-inner">
+            <span class="sf-icon">📅</span>
+            <input type="date" id="depDate" class="sf-input" />
+          </div>
+        </div>
+        <div class="search-field" id="retDateField" style="display:none">
+          <label class="sf-label">Return</label>
+          <div class="sf-inner">
+            <span class="sf-icon">📅</span>
+            <input type="date" id="retDate" class="sf-input"/>
+          </div>
+        </div>
+        <div class="search-field">
+          <label class="sf-label">Passengers</label>
+          <div class="sf-inner" onclick="togglePassengers()" style="cursor:pointer">
+            <span class="sf-icon">👤</span>
+            <span class="sf-input pax-display" id="paxDisplay">1 Adult</span>
+          </div>
+          <div class="pax-dropdown" id="paxDropdown">
+            <div class="pax-row"><span>Adults</span><div class="pax-ctrl"><button onclick="changePax('adult',-1)">−</button><span id="adultCount">1</span><button onclick="changePax('adult',1)">+</button></div></div>
+            <div class="pax-row"><span>Children (2-11)</span><div class="pax-ctrl"><button onclick="changePax('child',-1)">−</button><span id="childCount">0</span><button onclick="changePax('child',1)">+</button></div></div>
+            <div class="pax-row"><span>Infants (&lt;2)</span><div class="pax-ctrl"><button onclick="changePax('infant',-1)">−</button><span id="infantCount">0</span><button onclick="changePax('infant',1)">+</button></div></div>
+            <button class="pax-done" onclick="togglePassengers()">Done</button>
+          </div>
+        </div>
+        <div class="search-field">
+          <label class="sf-label">Class</label>
+          <div class="sf-inner">
+            <span class="sf-icon">💺</span>
+            <select class="sf-input sf-select" id="cabinClass">
+              <option>Economy</option>
+              <option>Premium Economy</option>
+              <option>Business</option>
+              <option>First Class</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <button class="search-btn" onclick="searchFlights()">
+        <span>🔍 Search Flights</span>
+      </button>
+    </div>
+  </div>
+
+  <datalist id="citiesList">
+    <option value="Baghdad (BGW)"/><option value="Dubai (DXB)"/><option value="Istanbul (IST)"/>
+    <option value="London (LHR)"/><option value="Paris (CDG)"/><option value="New York (JFK)"/>
+    <option value="Cairo (CAI)"/><option value="Frankfurt (FRA)"/><option value="Tokyo (NRT)"/>
+    <option value="Riyadh (RUH)"/><option value="Beirut (BEY)"/><option value="Amman (AMM)"/>
+    <option value="Berlin (BER)"/><option value="Vienna (VIE)"/><option value="Toronto (YYZ)"/>
+  </datalist>
+</section>
+
+<!-- ====== STATS ====== -->
+<section class="stats-bar">
+  <div class="stat-item"><div class="stat-num" data-target="1200">0</div><div class="stat-label">Destinations</div></div>
+  <div class="stat-item"><div class="stat-num" data-target="85">0</div><div class="stat-label">Airlines</div></div>
+  <div class="stat-item"><div class="stat-num" data-target="2000000">0</div><div class="stat-label">Happy Travelers</div></div>
+  <div class="stat-item"><div class="stat-num" data-target="99">0</div><div class="stat-label">% Satisfaction</div></div>
+</section>
+
+<!-- ====== HOT DEALS ====== -->
+<section class="section" id="deals">
+  <div class="section-header">
+    <div class="section-badge">🔥 Limited Time</div>
+    <h2 class="section-title">Hot Flight Deals</h2>
+    <p class="section-sub">Book now before prices go up</p>
+  </div>
+  <div class="deals-grid">
+    <div class="deal-card" onclick="bookDeal(this)">
+      <div class="deal-tag">SALE</div>
+      <div class="deal-route">
+        <div class="deal-city"><span class="city-code">BGW</span><span class="city-name">Baghdad</span></div>
+        <div class="deal-arrow">✈ ─────</div>
+        <div class="deal-city"><span class="city-code">DXB</span><span class="city-name">Dubai</span></div>
+      </div>
+      <div class="deal-info">
+        <span class="deal-airline">✈ SkyGate Air</span>
+        <span class="deal-duration">⏱ 2h 15m</span>
+      </div>
+      <div class="deal-footer">
+        <div><span class="deal-old">$220</span><span class="deal-price">$149</span></div>
+        <div class="countdown" data-hours="23">Ends in 23h 00m</div>
+      </div>
+    </div>
+    <div class="deal-card featured" onclick="bookDeal(this)">
+      <div class="deal-tag">BEST DEAL</div>
+      <div class="deal-route">
+        <div class="deal-city"><span class="city-code">CAI</span><span class="city-name">Cairo</span></div>
+        <div class="deal-arrow">✈ ─────</div>
+        <div class="deal-city"><span class="city-code">LHR</span><span class="city-name">London</span></div>
+      </div>
+      <div class="deal-info">
+        <span class="deal-airline">✈ SkyGate Air</span>
+        <span class="deal-duration">⏱ 5h 40m</span>
+      </div>
+      <div class="deal-footer">
+        <div><span class="deal-old">$680</span><span class="deal-price">$399</span></div>
+        <div class="countdown" data-hours="11">Ends in 11h 00m</div>
+      </div>
+    </div>
+    <div class="deal-card" onclick="bookDeal(this)">
+      <div class="deal-tag">HOT</div>
+      <div class="deal-route">
+        <div class="deal-city"><span class="city-code">IST</span><span class="city-name">Istanbul</span></div>
+        <div class="deal-arrow">✈ ─────</div>
+        <div class="deal-city"><span class="city-code">CDG</span><span class="city-name">Paris</span></div>
+      </div>
+      <div class="deal-info">
+        <span class="deal-airline">✈ SkyGate Air</span>
+        <span class="deal-duration">⏱ 3h 50m</span>
+      </div>
+      <div class="deal-footer">
+        <div><span class="deal-old">$420</span><span class="deal-price">$259</span></div>
+        <div class="countdown" data-hours="47">Ends in 47h 00m</div>
+      </div>
+    </div>
+    <div class="deal-card" onclick="bookDeal(this)">
+      <div class="deal-tag">FLASH</div>
+      <div class="deal-route">
+        <div class="deal-city"><span class="city-code">RUH</span><span class="city-name">Riyadh</span></div>
+        <div class="deal-arrow">✈ ─────</div>
+        <div class="deal-city"><span class="city-code">JFK</span><span class="city-name">New York</span></div>
+      </div>
+      <div class="deal-info">
+        <span class="deal-airline">✈ SkyGate Air</span>
+        <span class="deal-duration">⏱ 14h 20m</span>
+      </div>
+      <div class="deal-footer">
+        <div><span class="deal-old">$1,200</span><span class="deal-price">$749</span></div>
+        <div class="countdown" data-hours="6">Ends in 6h 00m</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== DESTINATIONS ====== -->
+<section class="section dark-section" id="destinations">
+  <div class="section-header">
+    <div class="section-badge">🌍 Explore</div>
+    <h2 class="section-title">Popular Destinations</h2>
+    <p class="section-sub">Discover the world's most breathtaking places</p>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card large" style="--bg:linear-gradient(135deg,#1a3a6e,#0f2a52)" onclick="selectDest('Dubai')">
+      <div class="dest-overlay"></div>
+      <div class="dest-emoji">🏙️</div>
+      <div class="dest-info"><h3>Dubai</h3><span>UAE · From $149</span></div>
+      <div class="dest-temp">32°C ☀️</div>
+    </div>
+    <div class="dest-card" style="--bg:linear-gradient(135deg,#1e3a5f,#2d1b69)" onclick="selectDest('London')">
+      <div class="dest-overlay"></div>
+      <div class="dest-emoji">🎡</div>
+      <div class="dest-info"><h3>London</h3><span>UK · From $399</span></div>
+      <div class="dest-temp">18°C ⛅</div>
+    </div>
+    <div class="dest-card" style="--bg:linear-gradient(135deg,#1a3a5c,#4a1942)" onclick="selectDest('Paris')">
+      <div class="dest-overlay"></div>
+      <div class="dest-emoji">🗼</div>
+      <div class="dest-info"><h3>Paris</h3><span>France · From $259</span></div>
+      <div class="dest-temp">22°C 🌤️</div>
+    </div>
+    <div class="dest-card" style="--bg:linear-gradient(135deg,#0f3460,#533483)" onclick="selectDest('Istanbul')">
+      <div class="dest-overlay"></div>
+      <div class="dest-emoji">🕌</div>
+      <div class="dest-info"><h3>Istanbul</h3><span>Turkey · From $189</span></div>
+      <div class="dest-temp">25°C ☀️</div>
+    </div>
+    <div class="dest-card" style="--bg:linear-gradient(135deg,#1b3a4b,#006466)" onclick="selectDest('Tokyo')">
+      <div class="dest-overlay"></div>
+      <div class="dest-emoji">🗾</div>
+      <div class="dest-info"><h3>Tokyo</h3><span>Japan · From $620</span></div>
+      <div class="dest-temp">28°C 🌸</div>
+    </div>
+    <div class="dest-card large" style="--bg:linear-gradient(135deg,#2c1654,#0a3622)" onclick="selectDest('New York')">
+      <div class="dest-overlay"></div>
+      <div class="dest-emoji">🗽</div>
+      <div class="dest-info"><h3>New York</h3><span>USA · From $749</span></div>
+      <div class="dest-temp">20°C 🌆</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SERVICES ====== -->
+<section class="section" id="services">
+  <div class="section-header">
+    <div class="section-badge">💼 What We Offer</div>
+    <h2 class="section-title">Full Travel Services</h2>
+    <p class="section-sub">Everything you need for a perfect journey</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🛫</div><h3>Flight Booking</h3><p>Search across 85+ airlines for the best fares. One-way, round-trip, or multi-city.</p><button class="service-btn">Book Now</button></div>
+    <div class="service-card"><div class="service-icon">🏨</div><h3>Hotel Packages</h3><p>Bundle your flight with a hotel and save up to 40% on your total booking.</p><button class="service-btn">Explore Hotels</button></div>
+    <div class="service-card"><div class="service-icon">🚗</div><h3>Car Rental</h3><p>Pick up a rental car at your destination airport. Over 500 locations worldwide.</p><button class="service-btn">Rent a Car</button></div>
+    <div class="service-card"><div class="service-icon">🎒</div><h3>Travel Packages</h3><p>All-inclusive vacation packages to top destinations. Flights + Hotel + Tours included.</p><button class="service-btn">View Packages</button></div>
+    <div class="service-card"><div class="service-icon">🛡️</div><h3>Travel Insurance</h3><p>Comprehensive coverage for cancellations, delays, medical emergencies and more.</p><button class="service-btn">Get Insured</button></div>
+    <div class="service-card"><div class="service-icon">🛂</div><h3>Visa Assistance</h3><p>Get help with visa applications for 100+ countries. Fast-track processing available.</p><button class="service-btn">Apply for Visa</button></div>
+  </div>
+</section>
+
+<!-- ====== WHY US ====== -->
+<section class="section why-section" id="about">
+  <div class="why-inner">
+    <div class="why-text">
+      <div class="section-badge">⭐ Why SkyGate</div>
+      <h2 class="section-title">Travel Smarter,<br/>Travel Better</h2>
+      <p class="section-sub">We're committed to making every journey seamless, from booking to landing.</p>
+      <div class="why-list">
+        <div class="why-item"><div class="why-check">✓</div><div><strong>Best Price Guarantee</strong><p>Find a lower price elsewhere? We'll match it and give you a $25 credit.</p></div></div>
+        <div class="why-item"><div class="why-check">✓</div><div><strong>24/7 Customer Support</strong><p>Our team is always here — live chat, phone, or email, around the clock.</p></div></div>
+        <div class="why-item"><div class="why-check">✓</div><div><strong>Free Cancellation</strong><p>Plans change. Cancel for free up to 24 hours before departure on select fares.</p></div></div>
+        <div class="why-item"><div class="why-check">✓</div><div><strong>Instant E-Tickets</strong><p>Your ticket is emailed instantly. No wait, no hassle, just fly.</p></div></div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="app-card">
+        <div class="boarding-pass">
+          <div class="bp-header"><span class="bp-logo">SkyGate ✈</span><span class="bp-class">Business</span></div>
+          <div class="bp-route"><div class="bp-city"><span class="bp-code">BGW</span><span class="bp-name">Baghdad</span></div><div class="bp-plane">✈ ─────</div><div class="bp-city"><span class="bp-code">DXB</span><span class="bp-name">Dubai</span></div></div>
+          <div class="bp-details">
+            <div class="bp-detail"><span>Date</span><strong>15 Jun 2025</strong></div>
+            <div class="bp-detail"><span>Time</span><strong>08:45 AM</strong></div>
+            <div class="bp-detail"><span>Gate</span><strong>B-14</strong></div>
+            <div class="bp-detail"><span>Seat</span><strong>12A</strong></div>
+          </div>
+          <div class="bp-bar"></div>
+          <div class="bp-barcode">||||| ||| |||| | ||| |||| ||||| || ||||</div>
+          <div class="bp-name-row">PASSENGER: JOHN DOE</div>
+        </div>
+        <div class="float-badge b1">✈ Flight on time!</div>
+        <div class="float-badge b2">🎟 Gate open</div>
+        <div class="float-badge b3">⭐ 4.9 Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== AIRLINES ====== -->
+<section class="section airlines-section">
+  <div class="section-header">
+    <h2 class="section-title">Partner Airlines</h2>
+    <p class="section-sub">We work with the world's leading carriers</p>
+  </div>
+  <div class="airlines-ticker">
+    <div class="airlines-track" id="airlineTrack">
+      <span class="airline-pill">✈ Emirates</span>
+      <span class="airline-pill">✈ Qatar Airways</span>
+      <span class="airline-pill">✈ Turkish Airlines</span>
+      <span class="airline-pill">✈ British Airways</span>
+      <span class="airline-pill">✈ Air France</span>
+      <span class="airline-pill">✈ Lufthansa</span>
+      <span class="airline-pill">✈ FlyBaghdad</span>
+      <span class="airline-pill">✈ EgyptAir</span>
+      <span class="airline-pill">✈ Royal Jordanian</span>
+      <span class="airline-pill">✈ Kuwait Airways</span>
+      <span class="airline-pill">✈ Etihad Airways</span>
+      <span class="airline-pill">✈ Singapore Airlines</span>
+      <!-- duplicate for seamless loop -->
+      <span class="airline-pill">✈ Emirates</span>
+      <span class="airline-pill">✈ Qatar Airways</span>
+      <span class="airline-pill">✈ Turkish Airlines</span>
+      <span class="airline-pill">✈ British Airways</span>
+      <span class="airline-pill">✈ Air France</span>
+      <span class="airline-pill">✈ Lufthansa</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== NEWSLETTER ====== -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <div class="nl-text">
+      <h2>Get Exclusive Deals in Your Inbox</h2>
+      <p>Join 500,000+ travelers who save money with our weekly deals newsletter.</p>
+    </div>
+    <form class="nl-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" class="nl-input" placeholder="Enter your email address" required/>
+      <button type="submit" class="nl-btn">Subscribe Free ✉</button>
+    </form>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:12px">
+        <div class="logo-icon-wrap"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="url(#lg2)"/><path d="M8 20L16 14L18 8L20 14L32 20L20 26L18 32L16 26L8 20Z" fill="white"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg></div>
+        <div><span class="logo-name">SkyGate</span><span class="logo-sub">International Airport</span></div>
+      </div>
+      <p class="footer-desc">Your trusted partner for worldwide air travel. Fly smarter with SkyGate.</p>
+      <div class="social-links">
+        <a href="#" class="social-a">📘</a>
+        <a href="#" class="social-a">📸</a>
+        <a href="#" class="social-a">🐦</a>
+        <a href="#" class="social-a">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Flights</h4><ul><li><a href="#">Search Flights</a></li><li><a href="#">Cheap Flights</a></li><li><a href="#">International</a></li><li><a href="#">Domestic</a></li><li><a href="#">Charter Flights</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="#">Hotels</a></li><li><a href="#">Car Rental</a></li><li><a href="#">Travel Insurance</a></li><li><a href="#">Visa Assistance</a></li><li><a href="#">Airport Transfer</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Live Chat</a></li><li><a href="#">Manage Booking</a></li><li><a href="#">Flight Status</a></li><li><a href="#">Refunds</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 SkyGate International Airport. All rights reserved.</p>
+    <div class="payment-icons">💳 VISA &nbsp; 💳 Mastercard &nbsp; 🍎 Apple Pay &nbsp; 📱 Google Pay</div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="homeToast"><span id="homeToastMsg"></span></div>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<script src="home.js"></script>
+</body>
+</html>
